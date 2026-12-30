@@ -1,0 +1,11 @@
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:720px;margin:0 auto;padding:24px 20px;line-height:1.8;color:#222}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:16px;margin-bottom:32px}
+.site-title{font-size:20px;font-weight:700;color:#222;text-decoration:none}
+nav a{margin-left:16px;color:#555;text-decoration:none}
+a{color:#2563eb}
+.date{color:#888;font-size:14px}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid #eee;color:#999;font-size:13px}
+code{background:#f3f4f6;padding:2px 6px;border-radius:4px}
+pre{background:#111827;color:#f9fafb;padding:16px;border-radius:8px;overflow:auto}
+pre code{background:none;color:inherit}
+@media(prefers-color-scheme:dark){body{background:#111;color:#e5e7eb}.site-title{color:#e5e7eb}nav a{color:#aaa}header,footer{border-color:#333}}

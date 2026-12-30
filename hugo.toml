@@ -1,0 +1,10 @@
+baseURL = "https://ljc-sh.github.io/"
+languageCode = "zh-CN"
+title = "rui."
+disableKinds = ["taxonomy", "term"]
+[params]
+  description = "记录学习、项目，和一些深夜的想法。"
+[markup.goldmark.renderer]
+  unsafe = true
+[permalinks]
+  posts = "/posts/:year/:month/:day/:slug/"

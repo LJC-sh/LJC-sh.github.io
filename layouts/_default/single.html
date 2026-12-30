@@ -1,0 +1,8 @@
+{{ define "main" }}
+<article class="article reveal">
+  {{ if eq .Section "posts" }}<p class="eyebrow">{{ .Date.Format "2006.01.02" }} · {{ .ReadingTime }} min read</p>{{ end }}
+  <h1>{{ .Title }}</h1>
+  <div class="article-body">{{ .Content }}</div>
+  {{ if eq .Section "posts" }}<a class="back" href="/posts/">← 回到文章列表</a>{{ end }}
+</article>
+{{ end }}

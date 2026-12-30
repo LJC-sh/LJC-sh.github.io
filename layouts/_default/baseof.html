@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+<meta name="description" content="{{ .Site.Params.description }}">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="/index.xml">
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+<header>
+  <a class="site-title" href="/">rui<span class="dot">.</span></a>
+  <nav>
+    <a href="/posts/">文章</a>
+    <a href="/about/">关于</a>
+    <a href="https://github.com/LJC-sh">GitHub</a>
+  </nav>
+</header>
+<main>{{ block "main" . }}{{ end }}</main>
+<footer>
+  <span>© {{ now.Year }} rui</span>
+  <span class="foot-note">beside you, on repeat.</span>
+</footer>
+</div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

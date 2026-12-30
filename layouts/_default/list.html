@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="hero small reveal">
+  <p class="eyebrow">Archive</p>
+  <h1>{{ .Title }}</h1>
+</section>
+<section class="posts reveal">
+  {{ range $i, $p := .Pages }}
+  <a class="post-row" href="{{ $p.RelPermalink }}">
+    <span class="post-index">{{ printf "%02d" (add $i 1) }}</span>
+    <span class="post-main">
+      <span class="post-title">{{ $p.Title }}</span>
+      {{ with $p.Params.summary }}<span class="post-summary">{{ . }}</span>{{ end }}
+    </span>
+    <span class="post-date">{{ $p.Date.Format "2006.01.02" }}</span>
+  </a>
+  {{ end }}
+</section>
+{{ end }}

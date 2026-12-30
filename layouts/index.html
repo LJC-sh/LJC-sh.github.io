@@ -1,0 +1,35 @@
+{{ define "main" }}
+<section class="hero reveal">
+  <p class="eyebrow">Personal Blog — Est. 2026</p>
+  <h1>你好，<br>我是 <em>rui</em>。</h1>
+  <p class="lede">记录学习、项目，和一些深夜的想法。<br>写电机控制，也听 keshi。</p>
+  <div class="hero-meta">
+    <span>BLDC Sensorless Control</span><span class="sep">/</span>
+    <span>Simulink</span><span class="sep">/</span>
+    <span>keshi — beside you</span>
+  </div>
+</section>
+
+<section class="posts reveal">
+  <div class="section-head">
+    <h2>文章</h2>
+    <a href="/posts/">全部 →</a>
+  </div>
+  {{ range $i, $p := where .Site.RegularPages "Section" "posts" }}
+  <a class="post-row" href="{{ $p.RelPermalink }}">
+    <span class="post-index">{{ printf "%02d" (add $i 1) }}</span>
+    <span class="post-main">
+      <span class="post-title">{{ $p.Title }}</span>
+      {{ with $p.Params.summary }}<span class="post-summary">{{ . }}</span>{{ end }}
+    </span>
+    <span class="post-date">{{ $p.Date.Format "2006.01.02" }}</span>
+  </a>
+  {{ end }}
+</section>
+
+<section class="now reveal">
+  <p class="eyebrow">Now Playing</p>
+  <p class="now-line"><em>beside you</em> — keshi</p>
+  <p class="now-sub">今年听了 15,481 分钟。全球第 573 位粉丝，认证过的。</p>
+</section>
+{{ end }}

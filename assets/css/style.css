@@ -1,11 +1,86 @@
-body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:720px;margin:0 auto;padding:24px 20px;line-height:1.8;color:#222}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:16px;margin-bottom:32px}
-.site-title{font-size:20px;font-weight:700;color:#222;text-decoration:none}
-nav a{margin-left:16px;color:#555;text-decoration:none}
-a{color:#2563eb}
-.date{color:#888;font-size:14px}
-footer{margin-top:64px;padding-top:16px;border-top:1px solid #eee;color:#999;font-size:13px}
-code{background:#f3f4f6;padding:2px 6px;border-radius:4px}
-pre{background:#111827;color:#f9fafb;padding:16px;border-radius:8px;overflow:auto}
-pre code{background:none;color:inherit}
-@media(prefers-color-scheme:dark){body{background:#111;color:#e5e7eb}.site-title{color:#e5e7eb}nav a{color:#aaa}header,footer{border-color:#333}}
+:root{
+  --bg:#faf8f4; --ink:#1a1815; --muted:#8a8378; --line:#e6e0d5;
+  --accent:#b5541e; --code-bg:#f1ece2;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#131110; --ink:#ece7de; --muted:#8f887c; --line:#2b2723; --accent:#e08a4c; --code-bg:#1e1b18}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16.5px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:680px;margin:0 auto;padding:0 24px}
+header{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:36px 0 28px;border-bottom:1px solid var(--line);
+}
+.site-title{
+  font-family:Georgia,"Songti SC","STSong",serif;
+  font-size:26px;font-weight:700;letter-spacing:.02em;
+  color:var(--ink);text-decoration:none;
+}
+.site-title .dot{color:var(--accent)}
+nav a{
+  margin-left:22px;color:var(--muted);text-decoration:none;font-size:14px;
+  letter-spacing:.08em;transition:color .2s;
+}
+nav a:hover{color:var(--accent)}
+main{padding:56px 0 24px;min-height:55vh}
+.eyebrow{
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 18px;font-weight:600;
+}
+.hero h1{
+  font-family:Georgia,"Songti SC","STSong",serif;
+  font-size:clamp(38px,7vw,56px);line-height:1.25;font-weight:700;
+  margin:0 0 20px;letter-spacing:.01em;
+}
+.hero.small h1{font-size:clamp(32px,6vw,44px)}
+.lede{color:var(--muted);font-size:17px;margin:0}
+.posts{margin-top:72px}
+.section-title{
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 8px;
+}
+.post-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+  padding:20px 2px;border-bottom:1px solid var(--line);
+  color:var(--ink);text-decoration:none;transition:padding-left .25s ease;
+}
+.post-row:hover{padding-left:10px}
+.post-title{
+  font-family:Georgia,"Songti SC","STSong",serif;font-size:20px;font-weight:600;
+}
+.post-row:hover .post-title{color:var(--accent)}
+.post-date{color:var(--muted);font-size:13px;letter-spacing:.06em;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.article h1{
+  font-family:Georgia,"Songti SC","STSong",serif;
+  font-size:clamp(30px,6vw,42px);line-height:1.35;margin:0 0 36px;
+}
+.article-body p{margin:0 0 1.4em}
+.article-body h2{font-family:Georgia,"Songti SC",serif;font-size:24px;margin:2em 0 .8em}
+.article-body h3{font-size:18px;margin:1.8em 0 .6em}
+.article-body a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+.article-body a:hover{border-bottom-color:var(--accent)}
+.article-body blockquote{
+  margin:1.6em 0;padding:4px 0 4px 20px;border-left:2px solid var(--accent);
+  color:var(--muted);font-family:Georgia,"Songti SC",serif;
+}
+.article-body img{max-width:100%;border-radius:6px}
+code{background:var(--code-bg);padding:2px 7px;border-radius:4px;font-size:.88em;
+  font-family:"SF Mono",Consolas,monospace}
+pre{background:#171412;color:#ece7de;padding:20px;border-radius:8px;overflow:auto;line-height:1.6}
+pre code{background:none;color:inherit;padding:0}
+.back{display:inline-block;margin-top:56px;color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--accent)}
+footer{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:28px 0 44px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:13px;letter-spacing:.04em;
+}
+.foot-note{font-family:Georgia,serif;font-style:italic}
+::selection{background:var(--accent);color:#fff}
